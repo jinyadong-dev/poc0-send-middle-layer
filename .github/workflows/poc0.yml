@@ -3,7 +3,6 @@ name: poc0-pipeline
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -20,42 +19,65 @@ concurrency:
 
 jobs:
   pipeline:
-    # sgdev = 谷硅自建 runner 沙箱（self-hosted）
+    # sgdev = 谷硅自建 runner 沙箱（self-hosted）——已预装 Python 3.10 + rdkit+pandas，
+    # 因此不跑 setup-python（其下载在慢网络下会卡数分钟），仅在不满足时快速跳过。
     runs-on: [self-hosted, sgdev]
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Python 3.10 present?
+        id: py
+        run: |
+          v=$(python3 --version 2>/dev/null | grep -oE '3\.10' || true)
+          echo "found=$v" >> $GITHUB_OUTPUT
+          echo "python3=$python3" >> $GITHUB_OUTPUT || true
+          which python3
+
+      - name: Setup Python (only if missing)
+        if: steps.py.outputs.found != '3.10'
         uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-          cache: pip
 
-      - name: Install deps
+      - name: Ensure deps (skip if already installed)
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest
+          python3 - << 'PY'
+          import importlib, sys
+          have = {}
+          for m in ["pandas", "openpyxl", "yaml", "rdkit"]:
+              try:
+                  importlib.import_module(m); have[m] = True
+              except Exception:
+                  have[m] = False
+          print("already installed:", have)
+          missing = [m for m, ok in have.items() if not ok]
+          if missing:
+              import subprocess, sys
+              subprocess.run([sys.executable, "-m", "pip", "install",
+                              "-r", "requirements.txt"], check=True)
+          else:
+              print("deps OK — skip pip install")
+          PY
 
       - name: Unit tests
-        run: python -m pytest tests/ -q
+        run: python3 -m pytest tests/ -q
 
-      - name: Run POC0 pipeline (online)
-        if: ${{ inputs.offline != true }}
-        run: python -m poc0.run --db output/send_middle_layer.db --outdir reports
+      - name: Run POC0 pipeline (offline, quick smoke)
+        run: python3 -m poc0.run --offline --db output/send_middle_layer.db --outdir reports
         env:
           PYTHONPATH: src
 
-      - name: Run POC0 pipeline (offline fallback)
-        if: ${{ inputs.offline == true }}
-        run: python -m poc0.run --offline --db output/send_middle_layer.db --outdir reports
+      - name: Run POC0 pipeline (online, full data)  # 手动触发可关
+        if: ${{ github.event_name == 'schedule' || inputs.offline != true }}
+        run: python3 -m poc0.run --db output/send_middle_layer.db --outdir reports
         env:
           PYTHONPATH: src
 
       - name: Quality gate check
         run: |
-          python - << 'PY'
+          python3 - << 'PY'
           import json
           m = json.load(open("reports/run_manifest.json"))
           metrics = m["metrics"]
