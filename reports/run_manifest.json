@@ -1,0 +1,80 @@
+{
+  "run_id": "run-208dfd0e98",
+  "results": {
+    "dilirank": {
+      "rows": 1336,
+      "labels": 1336,
+      "term_variants": 3
+    },
+    "ames": {
+      "rows": 24,
+      "labels": 24,
+      "struct_invalid": 0
+    },
+    "herg": {
+      "rows": 24,
+      "labels": 24,
+      "struct_invalid": 0
+    },
+    "ld50_zhu": {
+      "rows": 24,
+      "labels": 24
+    },
+    "dili": {
+      "rows": 24,
+      "labels": 24,
+      "struct_invalid": 0
+    },
+    "tox21": {
+      "rows": 24,
+      "labels": 211,
+      "missing_labels": 77
+    },
+    "toxric": {
+      "mode": "manual-slot"
+    }
+  },
+  "qc_stats": {
+    "A_multi_source": 0,
+    "C_conflicts": 0,
+    "D_invalid_struct": 116,
+    "D_incomplete_labels": 116,
+    "D_ld50_out_of_bounds": 0,
+    "E_ambiguous": 0
+  },
+  "export": {
+    "exportable_rows": 1196,
+    "pending_rows": 331,
+    "by_endpoint": {
+      "dilirank_concern": 889,
+      "ames_mutagenicity": 24,
+      "herg_inhibition": 24,
+      "ld50_zhu": 24,
+      "dili_xu": 24,
+      "tox21_nr-ar": 21,
+      "tox21_nr-ar-lbd": 20,
+      "tox21_sr-atad5": 20,
+      "tox21_nr-ahr": 18,
+      "tox21_nr-er-lbd": 18,
+      "tox21_sr-hse": 18,
+      "tox21_sr-p53": 18,
+      "tox21_nr-ppar-gamma": 17,
+      "tox21_nr-er": 17,
+      "tox21_sr-mmp": 16,
+      "tox21_sr-are": 15,
+      "tox21_nr-aromatase": 13
+    }
+  },
+  "metrics": {
+    "total_label_rows": 1643,
+    "complete_rows": 1527,
+    "field_completeness": 0.9294,
+    "pending_arbitration": 0,
+    "gate_completeness_pass": true,
+    "gate_pending_pass": true
+  },
+  "issue_count": 351,
+  "arbitrations": {
+    "applied": 354
+  }
+}
