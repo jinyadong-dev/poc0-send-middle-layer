@@ -1,5 +1,5 @@
 {
-  "run_id": "run-208dfd0e98",
+  "run_id": "run-f34cfab7d8",
   "results": {
     "dilirank": {
       "rows": 1336,
@@ -7,28 +7,28 @@
       "term_variants": 3
     },
     "ames": {
-      "rows": 24,
-      "labels": 24,
+      "rows": 7278,
+      "labels": 7278,
       "struct_invalid": 0
     },
     "herg": {
-      "rows": 24,
-      "labels": 24,
+      "rows": 655,
+      "labels": 655,
       "struct_invalid": 0
     },
     "ld50_zhu": {
-      "rows": 24,
-      "labels": 24
+      "rows": 7385,
+      "labels": 7385
     },
     "dili": {
-      "rows": 24,
-      "labels": 24,
+      "rows": 475,
+      "labels": 475,
       "struct_invalid": 0
     },
     "tox21": {
-      "rows": 24,
-      "labels": 211,
-      "missing_labels": 77
+      "rows": 7831,
+      "labels": 77946,
+      "missing_labels": 16026
     },
     "toxric": {
       "mode": "manual-slot"
@@ -39,41 +39,41 @@
     "C_conflicts": 0,
     "D_invalid_struct": 116,
     "D_incomplete_labels": 116,
-    "D_ld50_out_of_bounds": 0,
+    "D_ld50_out_of_bounds": 2,
     "E_ambiguous": 0
   },
   "export": {
-    "exportable_rows": 1196,
+    "exportable_rows": 94628,
     "pending_rows": 331,
     "by_endpoint": {
+      "ld50_zhu": 7385,
+      "ames_mutagenicity": 7278,
+      "tox21_nr-ar": 7265,
+      "tox21_sr-atad5": 7072,
+      "tox21_nr-er-lbd": 6955,
+      "tox21_sr-p53": 6774,
+      "tox21_nr-ar-lbd": 6758,
+      "tox21_nr-ahr": 6549,
+      "tox21_sr-hse": 6467,
+      "tox21_nr-ppar-gamma": 6450,
+      "tox21_nr-er": 6193,
+      "tox21_sr-are": 5832,
+      "tox21_nr-aromatase": 5821,
+      "tox21_sr-mmp": 5810,
       "dilirank_concern": 889,
-      "ames_mutagenicity": 24,
-      "herg_inhibition": 24,
-      "ld50_zhu": 24,
-      "dili_xu": 24,
-      "tox21_nr-ar": 21,
-      "tox21_nr-ar-lbd": 20,
-      "tox21_sr-atad5": 20,
-      "tox21_nr-ahr": 18,
-      "tox21_nr-er-lbd": 18,
-      "tox21_sr-hse": 18,
-      "tox21_sr-p53": 18,
-      "tox21_nr-ppar-gamma": 17,
-      "tox21_nr-er": 17,
-      "tox21_sr-mmp": 16,
-      "tox21_sr-are": 15,
-      "tox21_nr-aromatase": 13
+      "herg_inhibition": 655,
+      "dili_xu": 475
     }
   },
   "metrics": {
-    "total_label_rows": 1643,
-    "complete_rows": 1527,
-    "field_completeness": 0.9294,
+    "total_label_rows": 95075,
+    "complete_rows": 94959,
+    "field_completeness": 0.9988,
     "pending_arbitration": 0,
     "gate_completeness_pass": true,
     "gate_pending_pass": true
   },
-  "issue_count": 351,
+  "issue_count": 620,
   "arbitrations": {
     "applied": 354
   }
