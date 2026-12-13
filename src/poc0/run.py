@@ -146,6 +146,12 @@ def main(argv=None) -> int:
     # 报告
     html_path = build_report(conn, run_id, outdir / "qc_dashboard.html",
                              {"metrics": metrics, "issue_count": issue_count})
+
+    # 数据浏览页：逐条成功/失败明细 + 转换链路统计（新）
+    from .dataset_view import build_browser
+    browser_path = build_browser(
+        conn, outdir / "data_browser.html",
+        {"run_id": run_id, "issue_count": issue_count})
     # run manifest
     manifest = {
         "run_id": run_id, "results": results, "qc_stats": stats,

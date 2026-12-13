@@ -107,7 +107,8 @@ TEMPLATE = """<!DOCTYPE html>
 <header>
   <h1>POC0 · SEND 中间层质检看板</h1>
   <div class="sub">非临床高质量数据集 POC0 —— 公开毒理数据注入 SEND 中间层的数据治理报告</div>
-  <div class="sub">Run: {run_id} · 生成时间: {generated}</div>
+  <div class="sub">Run: {run_id} · 生成时间: {generated} ·
+  <a class="toplink" href="./data_browser.html" style="color:#ffd66b">📊 查看数据浏览与分析（逐条明细）→</a></div>
 </header>
 <main>
 
@@ -145,7 +146,8 @@ TEMPLATE = """<!DOCTYPE html>
 {endpoint_matrix}
 
 </main>
-<footer>华为×谷硅 非临床高质量数据集 POC0 · 数据从源头满足 ALCOA+：原始不可改、全程可追溯</footer>
+<footer>华为×谷硅 非临床高质量数据集 POC0 · 数据从源头满足 ALCOA+：原始不可改、全程可追溯 ·
+  <a href="./data_browser.html">数据浏览/逐条明细</a></footer>
 <script>
 __SCRIPT_BODY__</script>
 </body>
