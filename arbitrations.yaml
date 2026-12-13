@@ -1,0 +1,12 @@
+# ============================================================
+# POC0 · 用户裁决接入文件
+# 看板（reports/qc_dashboard.html）发现的问题在此裁决；提交后 Actions 重跑生效。
+# action 说明：
+#   drop_ambiguous —— 将 dilirank Ambiguous 分级排除出训练集（qc=excluded）
+#   drop_endpoint   —— 整个终点排除（如认为某数据集质量不合格）
+#   keep            —— 强制保留某范围（qc=ok）
+# ============================================================
+decisions:
+  - scope: {endpoint: dilirank_concern}
+    action: drop_ambiguous
+    reason: 'DILIrank "Ambiguous-DILI-concern" 因果不确定，默认不进 POC1 二分类训练集'

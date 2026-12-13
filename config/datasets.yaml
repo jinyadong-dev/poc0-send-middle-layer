@@ -1,0 +1,70 @@
+# POC0 数据源配置 —— POC1（结构→毒性预测）所需公开数据集
+# 数据源通过 python -m poc0.run 调用；离线 fixtures 位于 data/fixtures/，
+# 上游不可达时自动回退，保证 CI 始终可跑。
+
+version: 1
+
+middle_layer_db: "output/send_middle_layer.db"   # SQLite 实现的 SEND 中间层
+
+sources:
+  - name: dilirank
+    description: "DILIrank 2.0（FDA LTKB）：1,336 个 FDA 批准药物的 DILI 风险分级"
+    format: xlsx
+    fetcher: fda_lt
+    endpoint: "https://www.fda.gov/media/113052/download?attachment"
+    sheet: "version 2"
+    fixture: "data/fixtures/dilirank_v2.xlsx"
+    # 无本地缓存：每次运行重新下载，原始数据文件不落库不入 git
+
+  - name: ames
+    description: "TDC AMES：Ames 致突变试验（沙门氏菌诱变）；7,255 化合物"
+    format: tsv
+    fetcher: pytdc
+    tdc_id: 4259564
+    tdc_dataset: "AMES"
+    fixture: "data/fixtures/ames_head.tsv"
+
+  - name: herg
+    description: "TDC hERG：hERG 通道抑制（心脏 QT 风险）；648 化合物"
+    format: tsv
+    fetcher: pytdc
+    tdc_id: 4259588
+    tdc_dataset: "hERG"
+    fixture: "data/fixtures/herg_head.tsv"
+
+  - name: ld50_zhu
+    description: "TDC LD50_Zhu：急性毒性 LD50（-log mol/kg，数值越大越毒）；7,385 化合物"
+    format: tsv
+    fetcher: pytdc
+    tdc_id: 4267146
+    tdc_dataset: "LD50_Zhu"
+    fixture: "data/fixtures/ld50_zhu_head.tsv"
+    value_semantics: higher_more_toxic
+
+  - name: dili
+    description: "TDC DILI（Xu 等）：药物性肝损伤临床标注二分类；475 化合物"
+    format: tsv
+    fetcher: pytdc
+    tdc_id: 4259585
+    tdc_dataset: "DILI"
+    fixture: "data/fixtures/dili_head.tsv"
+    value_semantics: "1.0=阳性（有 DILI 风险），0.0=阴性"
+
+  - name: tox21
+    description: "TDC Tox21：stress response 与核受体多标签面板（12 靶点，空值=无数据）"
+    format: tsv
+    fetcher: pytdc
+    tdc_id: 4259612
+    tdc_dataset: "Tox21"
+    fixture: "data/fixtures/tox21_head.tsv"
+    multi_label: true
+
+  - name: toxric
+    description: "TOXRIC：113K+ 化合物 / 1.5K 端点（注册制数据库，人工投递位）"
+    format: manual
+    manual_dir: "data/manual/toxric"
+
+quality_gates:
+  # POC0 成功标准（对齐方案文档：关键字段完整率 ≥ 90%）
+  min_field_completeness: 0.90
+  max_pending_arbitration: 0.05

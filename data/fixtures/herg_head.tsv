@@ -1,0 +1,25 @@
+Drug_ID	Drug	Y
+"DEMETHYLASTEMIZOLE"	"Oc1ccc(CCN2CCC(Nc3nc4ccccc4n3Cc3ccc(F)cc3)CC2)cc1"	1.0
+"GBR-12909"	"Fc1ccc(C(OCC[NH+]2CC[NH+](CCCc3ccccc3)CC2)c2ccc(F)cc2)cc1"	1.0
+"LY-97241"	"CCCCCCCN(CC)CCCCc1ccc([N+](=O)[O-])cc1"	1.0
+"CLOFILIUM PHOSPHATE"	"CCCCCCC[N+](CC)(CC)CCCCc1ccc(Cl)cc1.CCCCCCC[N+](CC)(CC)CCCCc1ccc(Cl)cc1.CCCCCCC[N+](CC)(CC)CCCCc1ccc(Cl)cc1.O=P([O-])([O-])[O-]"	1.0
+"FLUSPIRILENE"	"O=C1NCN(c2ccccc2)C12CC[NH+](CCCC(c1ccc(F)cc1)c1ccc(F)cc1)CC2"	1.0
+"BENPERIDOL"	"O=C(CCCN1CCC(n2c(=O)[nH]c3ccccc32)CC1)c1ccc(F)cc1"	1.0
+""	"Fc1ccc(-n2cc(C3CCN(CCN4CCNC4=S)CC3)c3ccccc32)cc1"	1.0
+"BMCL20031829_03"	"O=C1NCCN1CCN1CCC(c2cn(-c3ccc(F)cc3)c3ccccc23)CC1"	1.0
+"VANOXERINE HYDROCHLORIDE"	"Fc1ccc(C(OCCN2CCN(CCCc3ccccc3)CC2)c2ccc(F)cc2)cc1"	1.0
+"L-691121"	"CS(=O)(=O)Nc1ccc2c(c1)C(=O)CC1(CCN(CCc3ccc4nonc4c3)CC1)O2"	1.0
+"TERFENADINE"	"CC(C)(C)c1ccc([C@@H](O)CCC[NH+]2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1"	1.0
+"BMCL20031829_02"	"O=C1NCCN1CCN1CC=C(c2cn(-c3ccc(F)cc3)c3ccc(Cl)cc23)CC1"	1.0
+"DOFETILIDE"	"C[NH+](CCOc1ccc(NS(C)(=O)=O)cc1)CCc1ccc(NS(C)(=O)=O)cc1"	1.0
+"BMCL20031829_15"	"CN(C)Cc1cc2cc(Cl)ccc2n1-c1ccc(F)cc1"	1.0
+"DIGITOXIN"	"C[C@H]1O[C@@H](O[C@H]2[C@@H](O)C[C@H](O[C@H]3[C@@H](O)C[C@H](O[C@H]4CC[C@]5(C)[C@H]6CC[C@]7(C)[C@@H](C8=CC(=O)OC8)CC[C@]7(O)[C@@H]6CC[C@@H]5C4)O[C@@H]3C)O[C@@H]2C)C[C@H](O)[C@@H]1O"	1.0
+"ASTEMIZOLE"	"COc1ccc(CC[NH+]2CCC(Nc3nc4ccccc4n3Cc3ccc(F)cc3)CC2)cc1"	1.0
+"CLEMASTINE"	"C[NH+]1CCC[C@@H]1CCO[C@](C)(c1ccccc1)c1ccc(Cl)cc1"	1.0
+"CLOFILIUM"	"CCCCCCC[N+](CC)(CC)CCCCc1ccc(Cl)cc1"	1.0
+"E-4031"	"Cc1cccc(CC[NH+]2CCC(C(=O)c3ccc(NS(C)(=O)=O)cc3)CC2)n1"	1.0
+"SERTINDOLE"	"O=C1NCCN1CC[NH+]1CCC(c2cn(-c3ccc(F)cc3)c3ccc(Cl)cc23)CC1"	1.0
+"TOLTERODINE TARTRATE"	"Cc1ccc(O)c([C@@H](CCN(C(C)C)C(C)C)c2ccccc2)c1"	1.0
+"L-702958"	"CS(=O)(=O)Nc1ccc2c(c1)C(=O)CC1(CCN([C@@H]3CCc4cc(C#N)ccc4C3)CC1)O2"	1.0
+"OUABAIN"	"C[C@@H]1O[C@@H](O[C@@H]2C[C@@H](O)[C@]3(CO)[C@H]4[C@@H](O)C[C@]5(C)[C@H](C6=CC(=O)OC6)CC[C@]5(O)[C@@H]4CC[C@@]3(O)C2)[C@H](O)[C@H](O)[C@H]1O"	1.0
+"LIDOFLAZINE"	"Cc1cccc(C)c1NC(=O)C[NH+]1CC[NH+](CCCC(c2ccc(F)cc2)c2ccc(F)cc2)CC1"	1.0

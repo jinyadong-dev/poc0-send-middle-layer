@@ -1,0 +1,83 @@
+name: poc0-pipeline
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      offline:
+        description: '强制离线模式（用 fixtures）'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 18 * * 1'   # 每周一 18:00 UTC 重新拉取上游（周检数据漂移）
+
+concurrency:
+  group: poc0-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    # sgdev = 谷硅自建 runner 沙箱（self-hosted）
+    runs-on: [self-hosted, sgdev]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Unit tests
+        run: python -m pytest tests/ -q
+
+      - name: Run POC0 pipeline (online)
+        if: ${{ inputs.offline != true }}
+        run: python -m poc0.run --db output/send_middle_layer.db --outdir reports
+        env:
+          PYTHONPATH: src
+
+      - name: Run POC0 pipeline (offline fallback)
+        if: ${{ inputs.offline == true }}
+        run: python -m poc0.run --offline --db output/send_middle_layer.db --outdir reports
+        env:
+          PYTHONPATH: src
+
+      - name: Quality gate check
+        run: |
+          python - << 'PY'
+          import json
+          m = json.load(open("reports/run_manifest.json"))
+          metrics = m["metrics"]
+          print("completeness:", metrics["field_completeness"],
+                "pass:", metrics["gate_completeness_pass"])
+          print("pending arbitration:", metrics["pending_arbitration"])
+          assert metrics["gate_completeness_pass"], "质量门禁未过：字段完整率 < 90%"
+          PY
+
+      - name: Upload dashboard & DB
+        uses: actions/upload-artifact@v4
+        with:
+          name: poc0-artifacts
+          path: |
+            reports/
+            output/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Summary
+        run: |
+          cat >> $GITHUB_STEP_SUMMARY << 'EOT'
+          ## POC0 运行结果
+          质检看板: 下载 artifact `poc0-artifacts`，用浏览器打开 `reports/qc_dashboard.html`
+          EOT
