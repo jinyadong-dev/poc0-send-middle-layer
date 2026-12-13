@@ -75,6 +75,45 @@ jobs:
         env:
           PYTHONPATH: src
 
+      - name: Deploy reports to GitHub Pages
+        # 每次流水线跑完，把最新看板提交到 gh-pages 分支 → 固定公网 https 地址
+        env:
+          OWNER: jinyadong-dev
+          REPO: poc0-send-middle-layer
+          # 内置 token 有写本仓库权限即可（Settings→Actions→Workflow permissions 需为 Read and write）
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cd "$GITHUB_WORKSPACE"
+
+          # 确保有可发布的看板；若这次只跑了离线冒烟，也发布（内容即最新代码产物）
+          mkdir -p gh_pages
+          cp -f reports/qc_dashboard.html gh_pages/index.html 2>/dev/null || true
+          cp -f reports/run_manifest.json gh_pages/run_manifest.json 2>/dev/null || true
+          if [ ! -f gh_pages/index.html ]; then
+            echo "警告：本轮未生成看板，跳过 gh-pages 发布"
+            exit 0
+          fi
+
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "poc0-ghpages-bot"
+
+          if git ls-remote --exit-code origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth=1 origin gh-pages
+            git checkout -b gh-pages FETCH_HEAD 2>/dev/null || git checkout gh-pages
+          else
+            git checkout --orphan gh-pages
+            git rm -rf --cached . >/dev/null 2>&1 || true
+          fi
+          # 只保留发布目录（清掉旧文件）
+          find . -maxdepth 1 -not -name gh_pages -not -name .git -not -name . | xargs rm -rf
+          mkdir -p gh_pages
+          cp -f reports/qc_dashboard.html gh_pages/index.html
+          cp -f reports/run_manifest.json gh_pages/run_manifest.json 2>/dev/null || true
+          git add -A
+          git commit -m "docs: update POC0 dashboard (run $GITHUB_RUN_ID)" --allow-empty
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${OWNER}/${REPO}.git" gh-pages --force
+
       - name: Quality gate check
         run: |
           python3 - << 'PY'
