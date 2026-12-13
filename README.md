@@ -35,11 +35,15 @@ TOXRIC（手工投递位）    ─┘   质检检测器 A–E（争议五分类�
 仓库为公开仓库，每次流水线更新后，**看板固定地址**自动反映最新结果：
 
 ```
-https://raw.githubusercontent.com/jinyadong-dev/poc0-send-middle-layer/main/reports/qc_dashboard.html
+https://raw.githubusercontent.com/jinyadong-dev/poc0-send-middle-layer/main/reports/qc_dashboard.html   （质检看板：问题总览 + 裁决）
+https://raw.githubusercontent.com/jinyadong-dev/poc0-send-middle-layer/main/reports/data_browser.html （数据浏览：逐条明细 + 转换链路）
 ```
 
-- 打开即是最新一次流水线生成的质检看板（含 A–E 问题筛选、KPI、裁决草案）；
-- 更新方式：每次 CI 在 sgdev runner 跑完后，将 `reports/qc_dashboard.html` 提交到 main 即可；
+- 打开即是最新一次流水线生成的页面：`qc_dashboard.html` 为 A–E 问题总览与裁决入口；
+  `data_browser.html` 可逐数据集查看转换链路（采集→解析→标准化→入库→质检→导出）各环节
+  成功/失败数，以及每一条记录的原始标签→标准标签→结构→状态→溯源字段（成功/失败分开展开）。
+- 浏览器若直接展示 raw 纯文本，加前缀渲染：`https://htmlpreview.github.io/?<上面地址>`
+- 更新方式：每次 CI 在 sgdev runner 跑完后，将 `reports/*.html` 提交到 main 即可；
 - 无需 GitHub Pages（Free 计划 + 私有仓库不支持），raw 链接公开可访问。
 
 ## 快速开始
