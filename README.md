@@ -30,6 +30,18 @@ TOXRIC（手工投递位）    ─┘   质检检测器 A–E（争议五分类�
 - **展示**：自包含中文 HTML 看板（KPI 卡、A–E 分类筛选、关键字检索、裁决草案生成）；
 - **接入**：用户在 `arbitrations.yaml` 写裁决 → 提交 → Actions 重跑 → 裁决生效（`drop_ambiguous` / `drop_endpoint` / `keep`）。
 
+## 在线查看结果（无需本地环境）
+
+仓库为公开仓库，每次流水线更新后，**看板固定地址**自动反映最新结果：
+
+```
+https://raw.githubusercontent.com/jinyadong-dev/poc0-send-middle-layer/main/reports/qc_dashboard.html
+```
+
+- 打开即是最新一次流水线生成的质检看板（含 A–E 问题筛选、KPI、裁决草案）；
+- 更新方式：每次 CI 在 sgdev runner 跑完后，将 `reports/qc_dashboard.html` 提交到 main 即可；
+- 无需 GitHub Pages（Free 计划 + 私有仓库不支持），raw 链接公开可访问。
+
 ## 快速开始
 
 ```bash
