@@ -160,10 +160,30 @@ CREATE TABLE IF NOT EXISTS fact_audit (
     object_type    TEXT,
     object_ref     TEXT,
     detail         TEXT,                      -- JSON 快照/说明
-    digest         TEXT,                      -- 内容 SHA-256（关键对象）
+    digest         TEXT,                      -- detail 内容 SHA-256
+    prev_digest    TEXT NOT NULL DEFAULT 'GENESIS',  -- 前一行 row_digest（哈希链）
+    row_digest     TEXT NOT NULL,             -- 本行完整性 SHA-256（含 prev）
     actor          TEXT DEFAULT 'poc0-pipeline',
-    created_at     TEXT DEFAULT (datetime('now'))
+    created_at     TEXT NOT NULL              -- ISO8601（含微秒，用于链排序）
 );
+
+-- ========== 篡改防护：物理禁止对审计表做任何 UPDATE/DELETE ==========
+-- 唯一写入路径是 INSERT（audit.py），任何 UPDATE/DELETE 一律 ABORT。
+-- 注：TRIGGER 是应用层之上的第二道防线；真正的"检测"依赖哈希链 + 外部锚点。
+CREATE TRIGGER IF NOT EXISTS trg_audit_block_update
+BEFORE UPDATE ON fact_audit
+BEGIN
+    SELECT RAISE(ABORT, 'fact_audit is append-only: UPDATE forbidden (ALCOA)');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_audit_block_delete
+BEFORE DELETE ON fact_audit
+BEGIN
+    SELECT RAISE(ABORT, 'fact_audit is append-only: DELETE forbidden (ALCOA)');
+END;
+
+DROP TRIGGER IF EXISTS _trg_audit_block_update_dummy;
+DROP TRIGGER IF EXISTS _trg_audit_block_delete_dummy;
 
 -- ---------- 索引 ----------
 CREATE INDEX IF NOT EXISTS idx_tox_article ON dim_compound_tox(article_id);

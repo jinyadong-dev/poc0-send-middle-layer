@@ -152,6 +152,15 @@ def main(argv=None) -> int:
     browser_path = build_browser(
         conn, outdir / "data_browser.html",
         {"run_id": run_id, "issue_count": issue_count})
+
+    # 防篡改：校验哈希链 + 写外部锚点（reports/audit_anchor.txt 随产物发布）
+    from .audit import verify_chain, last_digest
+    chain = verify_chain(conn)
+    if not chain["ok"]:
+        raise RuntimeError(f"审计链校验失败：{chain}")
+    from .audit_verify import write_anchor
+    anchor_path = write_anchor(conn, outdir / "audit_anchor.txt")
+    print(f"[poc0] 审计链校验通过 ({chain['checked']} 行)，锚点={anchor_path}")
     # run manifest
     manifest = {
         "run_id": run_id, "results": results, "qc_stats": stats,

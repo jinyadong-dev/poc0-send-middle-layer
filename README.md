@@ -76,6 +76,32 @@ PYTHONPATH=src python3 -m poc0.run --offline
 - 触发：push / PR / 手动（可勾选离线模式）/ 每周一 18:00 UTC 定时重跑（监测上游数据漂移）；
 - 步骤：装依赖 → 单元测试 → 流水线 → 质量门禁断言 → 上传 artifact（DB + 看板 + 导出 CSV，保留 30 天）。
 
+## fact_audit 防篡改（ALCOA+ 审计链）
+
+`fact_audit` 是"只增不改 + 可检测篡改"的审计链，三层防护：
+
+1. **触发器（物理禁止改写）**：schema 对 `fact_audit` 定义 `BEFORE UPDATE/DELETE` 触发器，
+   任何 `UPDATE`/`DELETE` 直接 ABORT（`append-only: UPDATE forbidden (ALCOA)`）。
+2. **哈希链**：每行 `row_digest = SHA256(字段内容 | prev_digest)`，首行 prev 为 `GENESIS`。
+   改任何一行，该行 content digest 失配 + 后续行 prev 失配 → 校验定位到具体行。
+3. **外部锚点**：每次运行末尾写 `reports/audit_anchor.txt`（链尾哈希 + 行数）并 git 提交，
+   与 Git 历史构成外部不可变见证；本地/他人改库后重放链与锚点比对即暴露。
+
+```bash
+# 校验哈希链（干净 exit=0；被篡改 exit=1 并指出具体行）
+PYTHONPATH=src python3 -m poc0.audit_verify verify --db <db> --anchor reports/audit_anchor.txt
+# 审计概览
+PYTHONPATH=src python3 -m poc0.audit_verify status --db <db>
+```
+
+验证（本仓库实测）：
+- `UPDATE` / `DELETE` fact_audit → 触发器拦截 ✅
+- 绕过应用层直接注入伪造审计行 → `chain.ok=false, first_broken_id=N, action=HACKED` + 锚点失配 ✅
+- 干净运行 → `chain.ok=true` + 锚点一致 ✅
+
+> 说明：这是"检测型"防篡改——物理上仍可删库/重写，但任何未经本流水线的改动都会被检出。
+> 这正是 GLP 数据完整性审计的现实标准（可检测、可追溯、可归因）。
+
 ## 目录结构
 
 ```
